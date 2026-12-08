@@ -1,0 +1,10 @@
+{
+ "version": "0.60.1",
+ "instalador": "https://github.com/jarvissupport11-oss/jarvis/releases/download/v0.60.1/Instalar-JARVIS.exe",
+ "sha256": "47df188fc0da8118f02bf9f301248f767917a6772a10ea4d2ae8e9371541e9d0",
+ "bytes": 163510275,
+ "notas": [
+  "Actualizaciones automáticas: JARVIS te avisa cuando hay una versión nueva",
+  "Casa inteligente con Home Assistant (Lifetime)"
+ ]
+}
