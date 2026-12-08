@@ -2,6 +2,8 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Comprar JARVIS</title>
 <link rel="icon" href="favicon.ico">
@@ -96,9 +98,10 @@
 {
   // Enlaces de pago de Lemon Squeezy (vacíos = vista previa). Con la tienda abierta, se ponen aquí y en planes.json.
   const TIENDA = {basic: "", pro: "", lifetime: ""};
-  // Huellas SHA-256 de los códigos [huella, %, meses]: los códigos en sí NO están en esta página.
-  // Las pone scripts/descuentos.py («pagina»); no editar a mano.
-  const DESCUENTOS = /*DESCUENTOS*/[["0a33c3e336e040216b72ec3616e039da5f9b81b2bb6a863d1b0584453cf065cd",30,1],["0d2f3c7752281ccda738f5e838ab65cf23dd45b7d958c968a8843baa74b3177c",30,5],["0f1198bd1a91fa81a2570431aaa582e1af6195215e9d1f3159e1f4e1584c1183",30,5],["1a0e0a2aed9ae27abb7a9bd61bda749ee3a0c1ccfc74e794127ce15d8db8963f",30,1],["1b1144bc557d91e11d3f88af497c58c00f66507c7d993cebe28424e1b06d5beb",100,1],["1d40dff923c5a63ea677bccb55b12f9134629a25fdd917a4db8eec843206fa95",10,1],["239b84e0dee8f299d04fa4e2aa68998e52c28c2400f7a1149192736cc3115549",10,1],["295fa575aab1b054aa23f2fecab440455fbc520ee19f41e20919141c931fed40",30,1],["2f33ebf98c539b55009ef6654e3f58d8f28ea050a67aa79c8cf8d37d40bbf40a",10,1],["30a7dad40b1c96cbdd96fb246d3850eb7b41a5b76a1ec98bfa6b89bb2cfe024c",10,1],["328d3ce3249bc4cfa8290f41bac8e1c9b33a0e8877f13090a4e068e1f4e5f68f",100,1],["33ca9c1738649ed99af392e468d5ba2eaeeabdc765459655e4b36c64c4b9eb28",10,1],["34b484fa5ea35d0fbf11ca36ac6206f5ccf57dcd2725ed390156c44c59945d82",10,1],["39cec8213118b2c5a960759f163a8b81371c709a389d421a8a0fe3d28fd8bfb1",100,1],["3c814f53a6749e270b6d3df4a5b19757b20b4a9856fb553805013f172ad4a971",100,1],["401733b08ce21df2e082e2140d2f12b4f758ee737a2610c8412b0c0445f5c0bd",100,1],["539c0d50877ce1479beefa780d8133a57d41884242dc5ad249b7d88f8351e0fe",10,1],["54021520bf222f2a3536e8a43012be067ca54102fa908782c1f7548ce676cebf",30,1],["5801f7c0e80b70d122390ac450a6829cfe59c6d5ad6ef53d3828b60eef1f60fd",100,1],["5896a3ce613afcfec03d23b84b0cafdb1cd69e371cc2abf097029c815e9d7190",10,1],["5a5b8f882fb52455af718cfe3c19fc089d6fd6ab39fc7208ef4b7ab499e07309",100,1],["5b2a114437eac9ca07c58738afb7d2670a1cbdb825e0c187aeca6161d9dd4714",10,1],["604de19015cde82202d5c42484e121a3842ae6a984a3355233a9bcffeff5ead5",30,5],["6369f247fc370ae4481d19076a95307172b2edabc053437d946c2e26942950a8",10,1],["6e153b47c963623017b066be69c7c324dc87dabc49c03f87cc9bb54439f944d3",30,1],["6f6e1ab8db67409437ba7ff1defb9ee4561a1dc513010be540c881c753800b49",30,1],["733c123fd980780696805636e882c45beee53566c777b3dd5fa6e9679929ce7e",30,5],["76c5ee3447ac1fcc22c2e83330d21a43e164db6d9305067c8f673460a8094bbd",100,1],["7c0cdc70e3533669c4fb3b170852d856c402f58731ee4a774a525e80ab54eef8",30,1],["809c380fdb0b56216bf94efe34ea65bac1b6e9ff986fa97c1be20115468441cc",100,1],["8511aca2d97f54a122d84c33df66f4ee598dc8dfd251e725f5ac800600892d3f",30,1],["85bb17391695492009ed592ab84504b077c9bace6e225d3e0bf8238c4a44cecf",30,1],["91f26706fc4629236aa71fefed774e5b006076421c2e3ba2b66a16a5e2dc4db4",30,1],["92ebb0a0e8ac16e7e9797a6e51ccefae6a2833079ac9ec20f845deb8745d226d",30,1],["9b4037298bdc67553489ab7f409d806ce777ac595548c9a2147c2962ee07f4aa",30,1],["a4a2ce132fe6baa7b3e0f45cb4aa5e9419ff8253b041061266a33812831625b3",10,1],["a5b8f8e401478e374d2b1c23d101e1ca5d0f0d921aa49c941eb70af485357d6d",30,1],["a690e2f021f5f4ec8e7ecef22a4457c996c5919c6d5b8308332b10174204003c",30,1],["a7ce0127811a0245b93226088be8a06526e7bed0c82988305ddf5b19a2b6124e",30,1],["a86ab4964943c47d5230828fbe4809e15a491b63a6db926d88fe1edc2cfe10ca",10,1],["a976d1e3680795a12935de2efdccbc744e0f096a3f8b32ff9d95e5e3844aefd7",100,1],["aa8d7438e5e659d1ff5db43b6baac442657a813ab653fd816e7be9348b6f94ec",30,1],["aaa95330929efcaeb9eb9c7ad00933bbd0fec8781a097c9307d78c732355d4df",30,5],["abc530b348962f61794c1350f9909c41feb920a846cdb838e07b28f6509e361e",30,5],["b02643c629b3091d0ba2309a8bbae621fd457f9022a26e094a568acd8d3b8816",10,1],["b0e0e5f584688f17fef88f7bf2a79dde0631dcf1518075f04617180377d69b93",30,1],["b3e5660d713e72db779499c4b0b0d60697851a13561a268e9c3ccc5181b68df0",10,1],["b470adf22ecaf4542f6dac2c4b6b47046abc229ceb24f7b181f07a148e833aba",30,1],["b4d691e520ff9bf61318d72aa847adaa91ad301efe9af896caf5666c1398166d",30,5],["b6669c209d62f978df23afb51260a30c6a9a2860aa9caede3e56742d23886ce1",30,5],["b97a04e9bc855b7d8fd943520825bc886c438a67e2c9af9a3aecb9c584fb5b4f",30,5],["c09dacec6aaf99ec79731c69b31cbf8f46b5145e9db3ca16d6b44f967ddfd3fe",10,1],["c205f0b8e53e29d9a2b52692fbf5f8cf3db687f910f7338dae7e50aa6fc58ecc",10,1],["c6696800a371d90868f27a37b30b267ae5214569a3891108912e8b75b96d0bc6",30,1],["de5ffa7888a49849502c9999e2b4233ed50c57a68a0b204bf4268e3453ac5947",30,5],["e0e9b7f0d4e6454cbb10e3b4a0bd00abcfb126c92990d3cb1ef80d025f891c20",10,1],["e3df9c077928fe25d057887edb91836e3370df51494558e6af138385fa36e694",10,1],["ef4a991608499df7e3922cbc80a3b029a7f48ec089e0ffa19931ea5c8dfdedf8",10,1],["f098ed4da47ddf3b318fa53c42472d222ea52839c3c3d3b147a2425631f0f4df",30,1],["f9e2895cdc4cd5d997793a261d3a151cec23f0fd94ad383fedb185c767c19ec4",10,1]]/*FIN DESCUENTOS*/;
+  // Los códigos NO están en esta página (ni sus huellas): quien los comprueba y los gasta es Lemon Squeezy al
+  // pagar. Aquí solo se reconoce su forma (JV10…, JV30…, JV30M5…, JV100…) para mostrar el precio rebajado.
+  const TIPOS = [[/^JV30M5[A-Z2-9]{8}$/, 30, 5], [/^JV100[A-Z2-9]{8}$/, 100, 1], [/^JV30[A-Z2-9]{8}$/, 30, 1],
+                 [/^JV10[A-Z2-9]{8}$/, 10, 1]];
   const PLANES = {
     basic: {nombre: "Basic", monto: 5, mensual: true, periodo: "al mes",
       resumen: "Para el día a día. Se renueva cada mes; cancelas cuando quieras.",
@@ -151,60 +154,20 @@
     $("paso2").hidden = true;
   }
 
-  // SHA-256 propio: crypto.subtle solo existe en https, y la página también se abre como archivo local.
-  function sha256(bytes) {
-    const K = [], H = [];
-    const primo = n => { for (let d = 2; d * d <= n; d++) if (n % d === 0) return false; return true; };
-    const frac = x => ((x - Math.floor(x)) * 4294967296) | 0;
-    for (let n = 2, i = 0; i < 64; n++) if (primo(n)) { if (i < 8) H[i] = frac(Math.pow(n, 1 / 2)); K[i++] = frac(Math.pow(n, 1 / 3)); }
-    const largo = bytes.length, total = ((largo + 9 + 63) >> 6) << 6, m = new Uint8Array(total);
-    m.set(bytes); m[largo] = 0x80;
-    const bits = largo * 8;
-    for (let i = 0; i < 4; i++) m[total - 1 - i] = (bits >>> (8 * i)) & 255;
-    const W = new Int32Array(64), rot = (x, n) => (x >>> n) | (x << (32 - n));
-    for (let o = 0; o < total; o += 64) {
-      for (let t = 0; t < 16; t++) W[t] = (m[o + 4 * t] << 24) | (m[o + 4 * t + 1] << 16) | (m[o + 4 * t + 2] << 8) | m[o + 4 * t + 3];
-      for (let t = 16; t < 64; t++) {
-        const s0 = rot(W[t - 15], 7) ^ rot(W[t - 15], 18) ^ (W[t - 15] >>> 3), s1 = rot(W[t - 2], 17) ^ rot(W[t - 2], 19) ^ (W[t - 2] >>> 10);
-        W[t] = (W[t - 16] + s0 + W[t - 7] + s1) | 0;
-      }
-      let [a, b, c, d, e, f, g, h] = H;
-      for (let t = 0; t < 64; t++) {
-        const t1 = (h + (rot(e, 6) ^ rot(e, 11) ^ rot(e, 25)) + ((e & f) ^ (~e & g)) + K[t] + W[t]) | 0;
-        const t2 = ((rot(a, 2) ^ rot(a, 13) ^ rot(a, 22)) + ((a & b) ^ (a & c) ^ (b & c))) | 0;
-        h = g; g = f; f = e; e = (d + t1) | 0; d = c; c = b; b = a; a = (t1 + t2) | 0;
-      }
-      [a, b, c, d, e, f, g, h].forEach((v, i) => { H[i] = (H[i] + v) | 0; });
-    }
-    return H.map(v => (v >>> 0).toString(16).padStart(8, "0")).join("");
-  }
-  async function huella(texto) {
-    const datos = new TextEncoder().encode(texto);
-    if (window.crypto && crypto.subtle) {
-      try {
-        const b = await crypto.subtle.digest("SHA-256", datos);
-        return Array.from(new Uint8Array(b), x => x.toString(16).padStart(2, "0")).join("");
-      } catch (e) { /* sigue con el propio */ }
-    }
-    return sha256(datos);
-  }
-
   function aviso(texto, clase) { const m = $("codmsg"); m.textContent = texto; m.className = "nota " + (clase || ""); }
 
-  $("fcod").addEventListener("submit", async ev => {
+  $("fcod").addEventListener("submit", ev => {
     ev.preventDefault();
     const codigo = $("codigo").value.trim().toUpperCase().replace(/\s+/g, "");
     desc = null;
     if (!codigo) { aviso(""); precio(); return; }
-    let h;
-    try { h = await huella(codigo); } catch (e) { aviso("Este navegador no pudo comprobar el código.", "mal"); precio(); return; }
-    const d = DESCUENTOS.find(x => x[0] === h);
+    const d = TIPOS.find(x => x[0].test(codigo));
     if (!d) { aviso("Ese código no existe o está mal escrito.", "mal"); precio(); return; }
     desc = {codigo, pct: d[1], meses: d[2]};
     const p = PLANES[plan];
     const cuanto = d[1] === 100 ? "100 % de descuento" : `${d[1]} % de descuento`;
     const cuando = !p.mensual ? "en tu pago único" : d[2] > 1 ? `durante tus primeros ${d[2]} meses` : "en tu primer mes";
-    aviso(`Código aplicado: ${cuanto} ${cuando}. Vale para una sola compra.`, "ok");
+    aviso(`Código aplicado: ${cuanto} ${cuando}. Se comprueba al pagar y vale para una sola compra.`, "ok");
     precio();
   });
 
