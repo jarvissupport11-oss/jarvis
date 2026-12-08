@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Casa inteligente con JARVIS — Guía</title>
+<meta name="description" content="Cómo conectar JARVIS con Home Assistant, Alexa y Google Home: qué necesitas, paso a paso, y cómo te protege.">
+<link rel="icon" href="favicon.ico">
+<link rel="stylesheet" href="legal.css">
+</head>
+<body>
+<header><div><a class="marca" href="index.html"><img src="img/jarvis.png" alt="">J.A.R.V.I.S</a><a href="index.html">Volver</a></div></header>
+<main>
+  <h1>Tu casa inteligente con JARVIS</h1>
+  <p class="fecha">Guía para el plan <b>JARVIS Lifetime</b> · actualizada en diciembre de 2026</p>
+
+  <p class="caja"><b>Estado:</b> la casa inteligente ya funciona y está probada con un Home Assistant de prueba. Antes de abrir la
+    venta se prueba también en una casa real. Mientras tanto, en la página aparece como «muy pronto».</p>
+
+  <h2>Cómo funciona</h2>
+  <p>Amazon y Google no dejan que otro programa maneje los aparatos de tu cuenta de Alexa o de Google Home. Por eso JARVIS usa
+    <b>Home Assistant</b>, el programa gratuito más usado para casas inteligentes, como centro de todo:</p>
+  <p class="caja">Tus aparatos → <b>Home Assistant</b> → JARVIS, Alexa y Google Home a la vez</p>
+  <p>Home Assistant conecta tus aparatos (miles de marcas). JARVIS los maneja a través de Home Assistant, y Home Assistant
+    puede compartir esos mismos aparatos con Alexa y Google Home. Así, los tres controlan lo mismo y ven lo mismo: si
+    apagas una luz con Alexa, JARVIS se entera al momento.</p>
+
+  <h2>Qué necesitas</h2>
+  <ul>
+    <li><b>JARVIS Lifetime.</b> La casa inteligente solo está en este plan.</li>
+    <li><b>Home Assistant</b> funcionando en tu casa, en un equipo que esté siempre encendido: una mini PC, una Raspberry Pi 4 o 5,
+      o una máquina virtual. No se instala dentro de JARVIS.</li>
+    <li>Tu computadora con JARVIS y Home Assistant en la <b>misma red</b> (el mismo Wi-Fi o router).</li>
+    <li>Aparatos compatibles con Home Assistant: focos, enchufes, aire acondicionado, persianas, cerraduras, sensores, alarmas…</li>
+    <li>Para Alexa o Google Home: un parlante Echo o Nest y su app en el celular (opcional).</li>
+  </ul>
+
+  <h2>Paso 1 · Instala Home Assistant</h2>
+  <p>Sigue la guía oficial para tu equipo: <a href="https://www.home-assistant.io/installation/">home-assistant.io/installation</a>.
+    Cuando termine, se abre en el navegador en una dirección como <b>http://homeassistant.local:8123</b>.</p>
+
+  <h2>Paso 2 · Añade tus aparatos y sus habitaciones</h2>
+  <ol>
+    <li>En Home Assistant, ve a Ajustes › Dispositivos y servicios y añade tus aparatos (muchos aparecen solos).</li>
+    <li>Ponle a cada uno un nombre claro («Luz del escritorio») y su habitación («Dormitorio»). JARVIS usa esos nombres y
+      habitaciones para entenderte: «apaga las luces del dormitorio».</li>
+  </ol>
+
+  <h2>Paso 3 · Crea un token de acceso</h2>
+  <ol>
+    <li>En Home Assistant, pulsa tu nombre (abajo a la izquierda) › pestaña <b>Seguridad</b>.</li>
+    <li>En «Tokens de acceso de larga duración», pulsa <b>Crear token</b>, ponle de nombre «JARVIS» y cópialo. Solo se muestra una
+      vez.</li>
+    <li>Para que JARVIS pueda crear automatizaciones, tu usuario de Home Assistant debe ser <b>administrador</b>.</li>
+  </ol>
+
+  <h2>Paso 4 · Conecta JARVIS</h2>
+  <ol>
+    <li>Abre el centro de mando de JARVIS › sección <b>Casa</b> › «Conectar mi casa».</li>
+    <li>Escribe la dirección de Home Assistant, pega el token y pulsa <b>Conectar</b>.</li>
+    <li>JARVIS comprueba la conexión y te muestra tus aparatos por habitación. El token se guarda en el Administrador de
+      credenciales de Windows, nunca en un archivo.</li>
+  </ol>
+
+  <h2>Paso 5 (opcional) · Alexa y Google Home</h2>
+  <p>Esto se hace en Home Assistant y en la app de Alexa o Google Home. JARVIS te dice en qué estado está todo («¿está conectada
+    Alexa?») y te guía paso a paso, pero no contrata nada ni crea cuentas por ti. Hay tres caminos:</p>
+  <ul>
+    <li><b>Home Assistant Cloud (el fácil, de pago):</b> en Home Assistant, Ajustes › Home Assistant Cloud, y luego activa Alexa o
+      Google en «Asistentes de voz». Lo cobra Nabu Casa, la empresa de Home Assistant: US$ 6,50 al mes o US$ 65 al año, con 31 días
+      de prueba gratis (precios de diciembre de 2026; pueden cambiar).</li>
+    <li><b>Manual (gratis, técnico):</b> siguiendo las guías oficiales de Home Assistant para
+      <a href="https://www.home-assistant.io/integrations/alexa.smart_home/">Alexa</a> y
+      <a href="https://www.home-assistant.io/integrations/google_assistant/">Google Assistant</a>. Necesita Home Assistant en
+      internet con https y una cuenta de desarrollador.</li>
+    <li><b>Matter Hub (gratis, de la comunidad):</b> un complemento no oficial que comparte tus aparatos por Matter. Necesita un
+      Echo o Nest que funcione como controlador Matter.</li>
+  </ul>
+  <p>Tú eliges qué aparatos ve Alexa o Google en Home Assistant › Ajustes › Asistentes de voz › Exponer. Si compartes una
+    cerradura o una alarma, JARVIS te avisa: quien hable con ese parlante podría pedir abrirla.</p>
+
+  <h2>Qué puedes decirle</h2>
+  <ul>
+    <li>«Apaga las luces de la sala» · «Pon la luz del escritorio al 40» · «Pon el aire a 23»</li>
+    <li>«¿Qué luces están prendidas?» · «¿Está cerrada la puerta?»</li>
+    <li>«Crea un modo película que apague las luces y prenda la tele» y luego «activa modo película»</li>
+    <li>«Todos los días de lunes a viernes a las 22:30 apaga las luces del dormitorio»</li>
+    <li>«Al atardecer prende la luz del patio» · «Si la temperatura pasa de 26, prende el aire»</li>
+    <li>«A la lámpara de pie llámala luz de leer»</li>
+  </ul>
+  <p>Si hay varios aparatos con un nombre parecido, JARVIS te pregunta cuál. Después de cada orden comprueba en Home Assistant
+    que el aparato cambió: si no lo ve cambiar, te lo dice en vez de decir «listo».</p>
+  <p>Las automatizaciones se guardan dentro de Home Assistant, así que siguen funcionando con tu computadora apagada. Antes de
+    crear o borrar una escena o una automatización, JARVIS te la lee y espera tu «sí».</p>
+
+  <h2>Cómo te protege</h2>
+  <ul>
+    <li><b>Abrir una cerradura, un portón o desarmar la alarma por voz</b> necesita tu «sí» y que JARVIS reconozca tu voz. Si no la
+      reconoce con seguridad (hablas lejos o la frase es muy corta), no lo hace y te propone el botón del centro de mando, que
+      también pide tu «sí».</li>
+    <li>Si tu alarma pide un código, JARVIS no la toca: nunca dice ni guarda códigos.</li>
+    <li>Las escenas y automatizaciones nunca pueden abrir puertas ni desarmar la alarma.</li>
+    <li>Cada intento con puertas, portones y alarma queda en un registro de seguridad, también los rechazados.</li>
+    <li>Si JARVIS acaba de leer algo de fuera (una página o un correo), no puede mover aparatos hasta que tú vuelvas a hablar.</li>
+    <li>Solo borra las automatizaciones que creó él; las tuyas solo puede pausarlas.</li>
+  </ul>
+
+  <h2>Si algo no funciona</h2>
+  <ul>
+    <li><b>«No pude conectar con Home Assistant»:</b> revisa que esté encendido y que tu computadora esté en la misma red. Prueba la
+      dirección en el navegador.</li>
+    <li><b>«Home Assistant rechazó el token»:</b> crea uno nuevo (paso 3), desconecta la casa en el centro de mando y vuelve a
+      conectar.</li>
+    <li><b>Un aparato «no responde»:</b> está desconectado o sin corriente. Revísalo en Home Assistant.</li>
+    <li><b>No deja crear automatizaciones:</b> tu usuario de Home Assistant debe ser administrador.</li>
+    <li><b>No reconoce tu voz para abrir:</b> repite la orden más cerca del micrófono o usa el botón del centro de mando.</li>
+  </ul>
+
+  <h2>Lo que JARVIS no hace</h2>
+  <ul>
+    <li>No maneja tu cuenta de Alexa ni de Google directamente: no hay una forma oficial de hacerlo.</li>
+    <li>No se puede decir «Alexa, pídele a JARVIS…» ni «Hey Google, habla con JARVIS»: JARVIS se usa con «Hey Jarvis» en tu
+      computadora.</li>
+    <li>No instala Home Assistant ni contrata servicios por ti.</li>
+  </ul>
+</main>
+<footer><div><a href="index.html">Inicio</a><a href="terminos.html">Términos</a><a href="privacidad.html">Privacidad</a><a href="reembolsos.html">Reembolsos</a></div></footer>
+</body>
+</html>

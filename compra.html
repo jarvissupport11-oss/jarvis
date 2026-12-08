@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comprar JARVIS</title>
+<link rel="icon" href="favicon.ico">
+<link rel="stylesheet" href="legal.css">
+<style>
+  /* VISTA PREVIA de la compra (8-dic-2026): no cobra ni pide tarjeta. Cuando exista la tienda de Lemon Squeezy, los
+     botones «Comprar» de index.html apuntarán a su enlace de pago y esta página dejará de usarse. */
+  .aviso{background:#2a2108;border:1px solid #6b5412;color:#ffd666;border-radius:12px;padding:14px 18px;font-size:15px;margin-bottom:28px}
+  .aviso b{color:#ffe08a}
+  .planes{display:flex;gap:8px;flex-wrap:wrap;margin:-8px 0 26px}
+  .planes a{border:1px solid var(--borde);border-radius:20px;padding:6px 16px;color:var(--suave);font-size:14px}
+  .planes a.si{border-color:var(--cian);color:var(--cian)}
+  .pedido{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 20px;align-items:baseline}
+  .pedido .precio{font-size:34px;font-weight:600;color:var(--texto);white-space:nowrap}
+  .pedido .periodo{grid-column:2;text-align:right;color:var(--tenue);font-size:14px}
+  .btn{display:inline-flex;justify-content:center;align-items:center;min-height:48px;padding:12px 26px;border-radius:12px;border:0;cursor:pointer;
+       font:600 16px "Segoe UI",system-ui,sans-serif;background:linear-gradient(180deg,#38c8f0,#1f9fd0);color:#04121a;margin-top:22px}
+  .btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+  .clave{font:600 18px Consolas,monospace;letter-spacing:.06em;color:var(--texto);background:#05070a;border:1px dashed var(--borde);
+         border-radius:10px;padding:14px 16px;margin-top:10px;overflow-wrap:anywhere}
+  .nota{font-size:14px;color:var(--tenue);margin-top:8px}
+  ol.pasos li{margin-bottom:10px}
+  [hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><div><a class="marca" href="index.html"><img src="img/jarvis.png" alt="">J.A.R.V.I.S</a><a href="index.html#planes">Volver a planes</a></div></header>
+<main>
+  <p class="aviso"><b>Vista previa.</b> Así se verá la compra. Todavía no se cobra nada ni se pide ninguna tarjeta: el pago de verdad
+    lo hará Lemon Squeezy, en su propia ventana segura, cuando la tienda esté abierta.</p>
+
+  <nav class="planes" aria-label="Plan">
+    <a href="#basic">Basic</a><a href="#pro">Pro</a><a href="#lifetime">Lifetime</a>
+  </nav>
+
+  <section id="paso1">
+    <h1 id="titulo">JARVIS Pro</h1>
+    <div class="caja">
+      <div class="pedido">
+        <span id="resumen"></span>
+        <span class="precio" id="precio"></span>
+        <span class="periodo" id="periodo"></span>
+      </div>
+    </div>
+    <h2>Qué se activa</h2>
+    <ul id="incluye"></ul>
+    <button class="btn" id="simular" type="button">Simular compra (no cobra)</button>
+    <p class="nota">Al comprar de verdad, Lemon Squeezy te pedirá el pago y te mandará tu clave de licencia al correo.</p>
+  </section>
+
+  <section id="paso2" hidden>
+    <h1>¡Gracias por tu compra!</h1>
+    <p>Esto es lo que verá el cliente después de pagar el plan <b id="plan2"></b>.</p>
+    <h2>1. Tu clave de licencia</h2>
+    <p>Te llega también al correo. Esta es solo de ejemplo y no activa nada:</p>
+    <div class="clave" id="clave"></div>
+    <h2>2. Descarga JARVIS</h2>
+    <p>Si ya lo tienes instalado, no hace falta descargarlo otra vez: salta al paso 3.</p>
+    <a class="btn" id="descargar" href="https://github.com/jarvissupport11-oss/jarvis/releases/latest/download/Instalar-JARVIS.exe" data-descarga>Descargar JARVIS</a>
+    <p class="nota">Es el mismo instalador para todos los planes. Lo que cambia es tu clave: ella desbloquea las funciones de tu plan.
+      Así, si un día subes de plan, no tienes que reinstalar nada.</p>
+    <h2>3. Activa tu plan</h2>
+    <ol class="pasos">
+      <li>Abre JARVIS y entra al <b>Centro de mando</b>.</li>
+      <li>Ve a <b>Mi plan</b>, pega tu clave y pulsa <b>Activar</b>.</li>
+      <li>Listo: las funciones de <b id="plan3"></b> se encienden al momento. Si un mes no se renueva, JARVIS vuelve a Free sin borrar
+        nada, y al pagar otra vez se reactiva solo.</li>
+    </ol>
+    <button class="btn" id="otra" type="button">Ver otro plan</button>
+  </section>
+</main>
+<footer><div><a href="index.html">Inicio</a><a href="terminos.html">Términos</a><a href="privacidad.html">Privacidad</a><a href="reembolsos.html">Reembolsos</a></div></footer>
+<script>
+{
+  const PLANES = {
+    basic: {nombre: "Basic", precio: "US$ 5", periodo: "al mes",
+      resumen: "Para el día a día. Se renueva cada mes; cancelas cuando quieras.",
+      incluye: ["Todo lo del plan Free, sin sus límites diarios", "Agenda, recordatorios y tareas", "Archivos y documentos",
+                "Búsquedas con fuentes", "Correo y contactos", "Rutinas y productividad"]},
+    pro: {nombre: "Pro", precio: "US$ 8", periodo: "al mes",
+      resumen: "Todo JARVIS. Se renueva cada mes; cancelas cuando quieras.",
+      incluye: ["Todo lo de Basic", "Navegación web por su cuenta", "Investigación profunda con informes", "Visión: entiende tu pantalla",
+                "Ayudantes que trabajan en paralelo", "Automatizaciones y mensajería", "Compara precios y busca hoteles"]},
+    lifetime: {nombre: "Lifetime", precio: "US$ 50", periodo: "pago único",
+      resumen: "Todo lo de Pro para siempre, sin mensualidades, para la versión mayor comprada.",
+      incluye: ["Todo lo de Pro", "Solo en Lifetime: tu casa inteligente con Home Assistant, Alexa y Google Home (muy pronto)",
+                "Sin mensualidades"]}
+  };
+  const $ = id => document.getElementById(id);
+  const ejemplo = () => "DEMO-" + Array.from({length: 4}, () => Math.random().toString(36).slice(2, 6).toUpperCase()).join("-");
+
+  function mostrar() {
+    const clave = (location.hash || "").slice(1);
+    const p = PLANES[clave] || PLANES.pro;
+    $("titulo").textContent = "JARVIS " + p.nombre;
+    $("resumen").textContent = p.resumen;
+    $("precio").textContent = p.precio;
+    $("periodo").textContent = p.periodo;
+    $("incluye").innerHTML = "";
+    for (const t of p.incluye) { const li = document.createElement("li"); li.textContent = t; $("incluye").appendChild(li); }
+    $("plan2").textContent = p.nombre;
+    $("plan3").textContent = p.nombre;
+    $("descargar").textContent = "Descargar JARVIS " + p.nombre;
+    for (const a of document.querySelectorAll(".planes a")) a.classList.toggle("si", a.getAttribute("href") === "#" + (PLANES[clave] ? clave : "pro"));
+    $("paso1").hidden = false;
+    $("paso2").hidden = true;
+  }
+  $("simular").addEventListener("click", () => {
+    $("clave").textContent = ejemplo();
+    $("paso1").hidden = true;
+    $("paso2").hidden = false;
+    window.scrollTo(0, 0);
+  });
+  $("otra").addEventListener("click", () => { location.href = "index.html#planes"; });
+  window.addEventListener("hashchange", mostrar);
+  mostrar();
+}
+</script>
+</body>
+</html>

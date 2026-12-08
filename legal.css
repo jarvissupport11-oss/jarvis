@@ -1,0 +1,22 @@
+/* Estilo de las páginas legales (términos, privacidad, reembolsos): el mismo de index.html, en sencillo. */
+:root{--fondo:#07090d;--panel:#0e1219;--borde:#1d2633;--texto:#e7edf5;--suave:#9aa7b8;--tenue:#6b7889;--cian:#38c8f0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--fondo);color:var(--texto);font:16px/1.7 "Segoe UI",system-ui,-apple-system,sans-serif}
+a{color:var(--cian);text-decoration:none}
+header{border-bottom:1px solid var(--borde)}
+header div,main,footer div{max-width:820px;margin:0 auto;padding:0 24px}
+header div{display:flex;align-items:center;justify-content:space-between;height:64px}
+.marca{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:.32em;color:var(--cian)}
+.marca img{width:28px;height:28px}
+main{padding:56px 24px 72px}
+h1{font-size:36px;font-weight:600;margin-bottom:6px}
+.fecha{color:var(--tenue);font-size:14px;margin-bottom:36px}
+h2{font-size:21px;font-weight:600;margin:34px 0 10px}
+p,li{color:var(--suave)}
+p+p{margin-top:12px}
+ul,ol{margin:10px 0 0 22px}
+li{margin-bottom:6px}
+b{color:var(--texto)}
+.caja{background:var(--panel);border:1px solid var(--borde);border-radius:12px;padding:18px 22px;margin-top:18px}
+footer{border-top:1px solid var(--borde);padding:26px 0;color:var(--tenue);font-size:14px}
+footer div{display:flex;gap:22px;flex-wrap:wrap}
